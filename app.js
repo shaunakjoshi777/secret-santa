@@ -125,6 +125,7 @@
 
   function initOrganiser() {
     $('#organiser').hidden = false;
+    if (!load()) $('#howto').open = true; // first visit: show the instructions
     const ev = state.event;
     $('#groupName').value = ev.group;
     $('#budget').value = ev.budget;

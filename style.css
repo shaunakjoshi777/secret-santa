@@ -129,6 +129,47 @@ h1 {
 }
 .pill-gold { background: var(--gold-soft); color: var(--berry-dark); }
 
+/* ---------- How it works ---------- */
+.howto { padding-bottom: 18px; }
+.howto summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary h2 { margin: 4px 0 0; }
+.howto-toggle::after {
+  content: "Show";
+  font-weight: 800; font-size: 13px;
+  color: var(--pine); background: var(--cream-2);
+  padding: 5px 12px; border-radius: 999px;
+}
+.howto[open] .howto-toggle::after { content: "Hide"; }
+.howto-body { margin-top: 14px; }
+.steps { margin: 0 0 16px; padding-left: 0; list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 12px 42px;
+  line-height: 1.5;
+  font-size: 15.5px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -2px;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--holly); color: #fff; font-weight: 800; font-size: 13px;
+}
+.rules {
+  background: #fff7e0; border: 1px solid var(--gold);
+  border-radius: 12px; padding: 12px 16px;
+  font-size: 14.5px; line-height: 1.5;
+}
+.rules p { margin: 0 0 6px; }
+.rules ul { margin: 0; padding-left: 18px; }
+.rules li { margin-bottom: 4px; }
+
 /* ---------- Form ---------- */
 .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; }

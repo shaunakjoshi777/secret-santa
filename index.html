@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 </head>
 <body>
@@ -26,6 +26,30 @@
       <h1>Secret Santa</h1>
       <p class="tagline">Add your friends, wherever they are. We’ll draw names, and each person gets a private link on WhatsApp showing who they’re gifting and where to send it.</p>
     </header>
+
+    <!-- How it works -->
+    <details class="card howto" id="howto">
+      <summary><h2>📜 How it works</h2><span class="howto-toggle" aria-hidden="true"></span></summary>
+      <div class="howto-body">
+        <p class="hint">Best done on your phone, where WhatsApp and SMS are.</p>
+        <ol class="steps">
+          <li><strong>Fill in the details.</strong> Add the group name, budget and the date gifts should be sent by.</li>
+          <li><strong>Add everyone,</strong> including yourself if you’re playing. You need a name and WhatsApp number for each person. Their address is optional; add it if gifts will be shipped.</li>
+          <li><strong>Add exclusions</strong> (optional) for people who shouldn’t draw each other, like couples or siblings.</li>
+          <li><strong>Tap “Draw names”.</strong> The matches stay hidden, even from you, so you can play too.</li>
+          <li><strong>Send each person their link.</strong> Tap <em>WhatsApp</em> next to their name. A chat opens with the message already typed; hit send and come back. Use <em>SMS</em> for anyone not on WhatsApp, or <em>Copy</em> to paste it anywhere else.</li>
+          <li><strong>Your friends open their link</strong>, tap the gift box, and see who they’re gifting, with that person’s phone number and address.</li>
+        </ol>
+        <div class="rules">
+          <p><strong>⚠️ Three rules</strong></p>
+          <ul>
+            <li><strong>Use one device, in one go.</strong> Your list is saved only in this browser.</li>
+            <li><strong>Don’t redraw after you start sending.</strong> Redrawing makes new matches, so links you’ve already sent would stop lining up.</li>
+            <li><strong>Lost message?</strong> Come back to this site on the same device and tap WhatsApp next to their name again. It sends the same link.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
 
     <!-- Setup -->
     <section id="setup">
@@ -146,6 +170,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="confetti" aria-hidden="true"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
