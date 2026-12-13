@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <meta name="description" content="Draw names for Secret Santa and send everyone their giftee on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="lights" aria-hidden="true"></div>
+
+  <button id="musicBtn" class="music-btn" type="button" aria-pressed="false" title="Play festive music">
+    <span class="music-icon">🔔</span><span class="music-label">Music off</span>
+  </button>
+
+  <!-- ============ ORGANISER VIEW ============ -->
+  <main id="organiser" class="wrap" hidden>
+    <header class="hero">
+      <p class="eyebrow">✦ The North Pole Name Draw ✦</p>
+      <h1>Secret Santa</h1>
+      <p class="tagline">Add your friends, wherever they are. We’ll draw names, and each person gets a private link on WhatsApp showing who they’re gifting and where to send it.</p>
+    </header>
+
+    <!-- Setup -->
+    <section id="setup">
+      <div class="card">
+        <h2><span class="num">1</span> The details</h2>
+        <div class="grid-3">
+          <label class="field">
+            <span>Group name</span>
+            <input id="groupName" type="text" placeholder="e.g. The Hostel Gang" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Budget</span>
+            <input id="budget" type="text" placeholder="e.g. ₹1,000" maxlength="30">
+          </label>
+          <label class="field">
+            <span>Send gifts by</span>
+            <input id="deadline" type="date">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="num">2</span> Who’s playing?</h2>
+          <span id="peopleCount" class="pill">0 people</span>
+        </div>
+        <p class="hint">Phone numbers without a country code are treated as Indian (+91). Add the full address their Santa should ship to.</p>
+        <div id="people"></div>
+        <button id="addPerson" class="btn btn-ghost" type="button">＋ Add a person</button>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> Exclusions <small>(optional)</small></h2>
+        <p class="hint">Pairs who shouldn’t draw each other, like couples or siblings. This works both ways.</p>
+        <div class="excl-row">
+          <select id="exclA" aria-label="First person"></select>
+          <span class="excl-x">✕</span>
+          <select id="exclB" aria-label="Second person"></select>
+          <button id="addExcl" class="btn btn-ghost btn-sm" type="button">Add rule</button>
+        </div>
+        <ul id="exclList" class="chips"></ul>
+      </div>
+
+      <div id="formError" class="error" role="alert" hidden></div>
+
+      <div class="cta-row">
+        <button id="drawBtn" class="btn btn-primary btn-lg" type="button">🎁 Draw names</button>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>✨ Names are drawn!</h2>
+          <span id="sentCount" class="pill pill-gold">0 sent</span>
+        </div>
+        <p class="hint">The matches are hidden, even from you, so you can play too. Tap <strong>WhatsApp</strong> for each person: it opens a chat with their private link already written in, and you just hit send.</p>
+
+        <div id="baseUrlBox" class="notice" hidden>
+          <strong>Heads up:</strong> this page is running from your computer, so these links won’t open on your friends’ phones. Put the site online first (see README), or paste its online address here:
+          <input id="baseUrl" type="url" placeholder="https://your-site.netlify.app/">
+        </div>
+
+        <ul id="sendList" class="send-list"></ul>
+      </div>
+      <div class="cta-row split">
+        <button id="editBtn" class="btn btn-ghost" type="button">← Edit people</button>
+        <button id="redrawBtn" class="btn btn-ghost" type="button">↻ Redraw</button>
+      </div>
+    </section>
+
+    <footer class="foot">Made with 🎄 and a little elf magic. Everything stays in your browser. Nothing is uploaded.</footer>
+  </main>
+
+  <!-- ============ REVEAL VIEW ============ -->
+  <main id="reveal" class="wrap reveal" hidden>
+    <header class="hero">
+      <p class="eyebrow" id="rvGroup">✦ Secret Santa ✦</p>
+      <h1 id="rvHello">Ho ho ho!</h1>
+      <p class="tagline">Your Secret Santa match is inside. Make sure nobody’s looking over your shoulder…</p>
+    </header>
+
+    <button id="gift" class="gift" type="button" aria-label="Unwrap your gift to see who you got">
+      <span class="gift-lid"><span class="bow"></span></span>
+      <span class="gift-box"></span>
+      <span class="gift-cta">Tap to unwrap</span>
+    </button>
+
+    <article id="matchCard" class="card match" hidden>
+      <p class="eyebrow dark">You are the Secret Santa for</p>
+      <h2 id="rvName" class="match-name"></h2>
+
+      <div class="match-block">
+        <div class="mb-label">📞 Phone</div>
+        <div class="mb-value"><a id="rvPhone" href="#"></a></div>
+        <button class="btn btn-ghost btn-sm copy" data-copy="rvPhone" type="button">Copy</button>
+      </div>
+      <div class="match-block">
+        <div class="mb-label">📦 Ship to</div>
+        <div class="mb-value" id="rvAddress"></div>
+        <button class="btn btn-ghost btn-sm copy" data-copy="rvAddress" type="button">Copy</button>
+      </div>
+
+      <div class="match-meta">
+        <div id="rvBudgetWrap"><span>💰 Budget</span><strong id="rvBudget"></strong></div>
+        <div id="rvDeadlineWrap"><span>📅 Send by</span><strong id="rvDeadline"></strong></div>
+      </div>
+      <p class="shh">🤫 Shh! Keep it secret. Don’t message them about the gift, just send it.</p>
+    </article>
+
+    <article id="badLink" class="card" hidden>
+      <h2>Hmm, this link looks broken 🎄</h2>
+      <p>It may have been cut off when it was copied. Ask your organiser to send it again.</p>
+    </article>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
