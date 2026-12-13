@@ -176,7 +176,7 @@
         <span class="p-idx">${i + 1}</span>
         <input class="p-name" type="text" placeholder="Name" value="${esc(p.name)}" data-f="name" maxlength="40" aria-label="Name">
         <input class="p-phone" type="tel" placeholder="WhatsApp number" value="${esc(p.phone)}" data-f="phone" inputmode="tel" aria-label="WhatsApp number">
-        <textarea class="p-addr" placeholder="Full address with PIN code" data-f="address" rows="2" aria-label="Address">${esc(p.address)}</textarea>
+        <textarea class="p-addr" placeholder="Full address with PIN code (optional)" data-f="address" rows="2" aria-label="Address">${esc(p.address)}</textarea>
         <button class="p-del" type="button" title="Remove" aria-label="Remove ${esc(p.name || 'person')}">✕</button>
       </div>`).join('');
 
@@ -243,7 +243,6 @@
       seen.add(nm);
       const d = normalizePhone(p.phone);
       if (d.length < 11 || d.length > 15) { errs.push(`${p.name.trim() || 'Person ' + (i + 1)}’s phone number doesn’t look right.`); $('.p-phone', row).classList.add('invalid'); }
-      if (p.address.trim().length < 8) { errs.push(`${p.name.trim() || 'Person ' + (i + 1)} needs a delivery address.`); $('.p-addr', row).classList.add('invalid'); }
     });
     if (state.people.length < 3) errs.unshift('You need at least 3 people for Secret Santa.');
     return errs;
@@ -374,7 +373,8 @@
     const phone = $('#rvPhone');
     phone.textContent = prettyPhone(data.p);
     phone.href = `tel:+${data.p}`;
-    $('#rvAddress').textContent = data.a;
+    $('#rvAddress').textContent = data.a || '';
+    $('#rvAddressBlock').hidden = !data.a;
     $('#rvBudget').textContent = data.b;
     $('#rvBudgetWrap').hidden = !data.b;
     $('#rvDeadline').textContent = prettyDate(data.d);

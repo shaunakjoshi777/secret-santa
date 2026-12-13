@@ -52,7 +52,7 @@
           <h2><span class="num">2</span> Who’s playing?</h2>
           <span id="peopleCount" class="pill">0 people</span>
         </div>
-        <p class="hint">Phone numbers without a country code are treated as Indian (+91). Add the full address their Santa should ship to.</p>
+        <p class="hint">Phone numbers without a country code are treated as Indian (+91). The address is optional. Add it if their Santa will be shipping the gift.</p>
         <div id="people"></div>
         <button id="addPerson" class="btn btn-ghost" type="button">＋ Add a person</button>
       </div>
@@ -124,7 +124,7 @@
         <div class="mb-value"><a id="rvPhone" href="#"></a></div>
         <button class="btn btn-ghost btn-sm copy" data-copy="rvPhone" type="button">Copy</button>
       </div>
-      <div class="match-block">
+      <div class="match-block" id="rvAddressBlock">
         <div class="mb-label">📦 Ship to</div>
         <div class="mb-value" id="rvAddress"></div>
         <button class="btn btn-ghost btn-sm copy" data-copy="rvAddress" type="button">Copy</button>
